@@ -1,6 +1,6 @@
 # Luma v0.0.5 — New Changes
 
-A summary of only the changes in **v0.0.5** compared to v0.0.4 (your custom UI from **v0.0.2** remains intact).
+A summary of only the changes in **v0.0.5** compared to v0.0.4 
 
 ## 1. Full copy of the `luma-win64` package to `%LOCALAPPDATA%\Luma\`
 File: `launcher/src-tauri/src/appdata.rs`
