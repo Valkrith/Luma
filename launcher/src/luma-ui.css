@@ -1,0 +1,549 @@
+/* ============================================================================
+ * LUMA — Obsidian Liquid Glass UI Theme
+ * Inspired by luxury dark editorial chrome aesthetic (monochrome obsidian,
+ * frosted glass pills, serif display headings, halftone radial ring).
+ * Forked from Vodka by skuza · Made by Jokey
+ * ============================================================================ */
+
+:root {
+  --luma-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+  --luma-obsidian: #050608;
+  --luma-glass: rgba(16, 18, 24, 0.72);
+  --luma-glass-hi: rgba(255, 255, 255, 0.065);
+  --luma-glass-line: rgba(255, 255, 255, 0.11);
+  --luma-glass-line-strong: rgba(255, 255, 255, 0.24);
+  --luma-chrome: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02) 48%, rgba(180, 195, 220, 0.08));
+  --luma-aura:
+    radial-gradient(1200px 600px at 14% -10%, rgba(205, 215, 232, 0.16), transparent 62%),
+    radial-gradient(900px 540px at 88% 12%, rgba(165, 178, 200, 0.11), transparent 60%),
+    radial-gradient(700px 420px at 52% 108%, rgba(190, 202, 220, 0.09), transparent 65%),
+    linear-gradient(180deg, #090b0f 0%, #050608 55%, #07080c 100%);
+}
+
+/* Force refined dark chrome feel on default/obsidian/ember dark themes */
+html,
+body {
+  background: var(--luma-obsidian) !important;
+  color: #f4f6fa;
+}
+
+.app-frame {
+  background: var(--luma-aura) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+}
+
+.titlebar {
+  background: rgba(6, 7, 10, 0.72) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.shell {
+  background: transparent !important;
+}
+
+/* Floating frosted glass side rail */
+.rail {
+  background: linear-gradient(180deg, rgba(14, 16, 22, 0.78), rgba(8, 9, 13, 0.86)) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-right: 1px solid var(--luma-glass-line) !important;
+}
+
+.wordmark-name {
+  font-family: var(--luma-serif) !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  font-size: 32px !important;
+  letter-spacing: -0.03em !important;
+  text-transform: none !important;
+  background: linear-gradient(180deg, #ffffff 10%, #aeb6c4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+.wordmark-by {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #dce2ec !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+}
+
+.nav-item {
+  border-radius: 999px !important;
+  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease !important;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  transform: translateX(2px);
+}
+
+.nav-item.active,
+.nav-item[aria-current="page"] {
+  background: #ffffff !important;
+  color: #050608 !important;
+  box-shadow: 0 6px 24px rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+.nav-item.active svg,
+.nav-item[aria-current="page"] svg {
+  color: #050608 !important;
+}
+
+/* Main editorial headings */
+.page-title,
+.adv-section-title,
+.card-title {
+  font-family: var(--luma-serif) !important;
+  letter-spacing: -0.02em !important;
+}
+
+.page-title {
+  font-weight: 500 !important;
+  font-size: clamp(26px, 2.8vw, 34px) !important;
+  color: #ffffff !important;
+}
+
+/* Glass cards & settings rows */
+.settings-group,
+.card,
+.flat-rows,
+.fit-meter,
+.experimental-warning {
+  background: var(--luma-glass) !important;
+  border: 1px solid var(--luma-glass-line) !important;
+  border-radius: 16px !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 18px 40px rgba(0, 0, 0, 0.36);
+}
+
+.settings-group {
+  padding: 16px 18px !important;
+}
+
+.settings-sections button[role="tab"] {
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  transition: all 160ms ease !important;
+}
+
+.settings-sections button[role="tab"]:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.settings-sections button[role="tab"][aria-selected="true"] {
+  background: #ffffff !important;
+  color: #050608 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.14);
+}
+
+.setting-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  transition: background 150ms ease;
+  border-radius: 10px;
+  padding-inline: 10px !important;
+}
+
+.setting-row:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.setting-row:last-child {
+  border-bottom: 0 !important;
+}
+
+/* Primary pill button */
+.btn-launch,
+.luma-btn-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  background: #ffffff !important;
+  color: #050608 !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  cursor: pointer;
+  box-shadow: 0 8px 26px rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+.btn-launch:hover,
+.luma-btn-white:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 32px rgba(255, 255, 255, 0.24);
+}
+
+.btn {
+  border-radius: 999px !important;
+  border: 1px solid var(--luma-glass-line) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #eef1f7 !important;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.11) !important;
+  border-color: var(--luma-glass-line-strong) !important;
+}
+
+/* Footer glass dock */
+.footer,
+.action-bar {
+  background: rgba(8, 10, 14, 0.80) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-top: 1px solid var(--luma-glass-line) !important;
+}
+
+/* ============================================================================
+ * Luma Smart Tuner Subtab
+ * ============================================================================ */
+.luma-smart-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.luma-smart-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 196px;
+  gap: 20px;
+  align-items: center;
+  padding: 24px 26px;
+  border-radius: 18px;
+  background:
+    radial-gradient(500px 260px at 85% 50%, rgba(210, 220, 238, 0.14), transparent 70%),
+    linear-gradient(145deg, rgba(22, 25, 34, 0.88), rgba(7, 8, 12, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 22px 50px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.luma-eyebrow {
+  display: inline-block;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(220, 228, 242, 0.72);
+  margin-bottom: 6px;
+}
+
+.luma-serif-title {
+  margin: 0 0 8px;
+  font-family: var(--luma-serif);
+  font-size: 32px;
+  line-height: 1.08;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.luma-smart-lead {
+  margin: 0 0 14px;
+  color: rgba(226, 232, 244, 0.82);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.luma-spec-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.luma-pill-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  color: #e9edf5;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.luma-bottleneck-note {
+  font-size: 12.5px;
+  color: rgba(205, 214, 228, 0.78);
+}
+
+/* Radial halftone dot ring (inspired by 00:09-00:10 in reference video) */
+.luma-score-ring-card {
+  position: relative;
+  width: 184px;
+  height: 184px;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+}
+
+.luma-halftone-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.78) 1.3px, transparent 1.8px) 0 0 / 8px 8px;
+  -webkit-mask-image: radial-gradient(circle, transparent 42%, #000 54%, #000 68%, transparent 82%);
+  mask-image: radial-gradient(circle, transparent 42%, #000 54%, #000 68%, transparent 82%);
+  opacity: 0.72;
+  animation: lumaSpin 28s linear infinite;
+}
+
+@keyframes lumaSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.luma-score-inner {
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+.luma-score-num {
+  font-family: var(--luma-serif);
+  font-size: 56px;
+  line-height: 0.95;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 0 28px rgba(255, 255, 255, 0.25);
+}
+
+.luma-score-pct {
+  font-family: var(--luma-serif);
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-left: 2px;
+}
+
+.luma-score-label {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(215, 224, 240, 0.65);
+}
+
+.luma-goal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.luma-goal-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #d6dce8;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.luma-goal-pill:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.luma-goal-pill.is-active {
+  background: #ffffff;
+  color: #050608;
+  border-color: #ffffff;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.18);
+}
+
+.luma-diff-card {
+  border-radius: 16px;
+  border: 1px solid var(--luma-glass-line);
+  background: rgba(12, 14, 20, 0.78);
+  padding: 16px 18px;
+  backdrop-filter: blur(18px);
+}
+
+.luma-diff-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 8px;
+}
+
+.luma-diff-head h3 {
+  margin: 0;
+  font-family: var(--luma-serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.luma-diff-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  margin-left: 6px;
+}
+
+.luma-diff-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.luma-diff-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.luma-diff-row:last-child {
+  border-bottom: 0;
+}
+
+.luma-diff-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.luma-diff-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f4f6fb;
+}
+
+.luma-diff-reason {
+  font-size: 12px;
+  color: rgba(200, 209, 224, 0.72);
+}
+
+.luma-diff-values {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.luma-val-from {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(210, 218, 232, 0.78);
+  text-decoration: line-through;
+}
+
+.luma-val-arrow {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.luma-val-to {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #050608;
+  font-weight: 700;
+}
+
+.luma-smart-empty {
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--luma-glass-line);
+  background: rgba(14, 16, 22, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(226, 232, 244, 0.85);
+}
+
+/* ============================================================================
+ * Global Floating Hover Tooltip (for every setting row)
+ * ============================================================================ */
+#luma-tooltip {
+  position: fixed;
+  z-index: 9999;
+  max-width: 340px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(10, 12, 18, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: #edf1f8;
+  font-size: 12.2px;
+  line-height: 1.48;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+#luma-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#luma-tooltip strong {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--luma-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Credits badge inside rail */
+.luma-credits-badge {
+  margin: 10px 6px 0;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: rgba(205, 214, 228, 0.68);
+  text-align: center;
+}
+
+.luma-credits-badge b {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (max-width: 780px) {
+  .luma-smart-hero {
+    grid-template-columns: 1fr;
+  }
+  .luma-score-ring-card {
+    width: 148px;
+    height: 148px;
+  }
+}
